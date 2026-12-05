@@ -28,7 +28,7 @@ const dockApps = [
 
 const techStack = [
   {
-    category: "Languages",
+    category: "Programming languages",
     items: ["C++", "Python", "JavaScript", "TypeScript", "SQL"],
   },
   {
