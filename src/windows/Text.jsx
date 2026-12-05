@@ -21,10 +21,10 @@ const Text = ({ data }) => {
   const experienceImages = Array.isArray(data?.imageUrls) ? data.imageUrls : data?.imageUrl ? [data.imageUrl] : [];
 
   return (
-    <div className="relative flex h-full w-full min-w-0 max-w-full flex-col overflow-hidden rounded-xl bg-white text-gray-800 shadow-2xl">
-      <header id="window-header" className="flex h-14 shrink-0 items-center justify-between border-b border-gray-200 bg-gray-50 px-3 sm:px-4">
+    <div className="relative flex h-full w-full min-w-0 max-w-full flex-col overflow-hidden rounded-xl bg-surface text-fg shadow-2xl">
+      <header id="window-header" className="flex h-14 shrink-0 items-center justify-between border-b border-line bg-soft px-3 sm:px-4">
         <div className="w-16 shrink-0"><WindowControls target="txtfile" /></div>
-        <h2 className="min-w-0 flex-1 truncate px-2 text-center text-sm font-semibold text-gray-700">{title}</h2>
+        <h2 className="min-w-0 flex-1 truncate px-2 text-center text-sm font-semibold text-fg">{title}</h2>
         <div className="w-16 shrink-0" />
       </header>
 
@@ -33,7 +33,7 @@ const Text = ({ data }) => {
           {experienceImages.length > 0 && (
             <div className={`mb-7 grid w-full min-w-0 gap-3 ${experienceImages.length > 1 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"}`}>
               {experienceImages.map((src, index) => (
-                <figure key={src} className="min-w-0 overflow-hidden rounded-2xl border border-gray-200 bg-gray-50">
+                <figure key={src} className="min-w-0 overflow-hidden rounded-2xl border border-line bg-soft">
                   <img
                     src={src}
                     alt={`${title} experience photo ${index + 1}`}
@@ -46,12 +46,12 @@ const Text = ({ data }) => {
           )}
 
           <div className="mb-7 min-w-0">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-600">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
               {data?.category || (isExperience ? "Experience" : "Project overview")}
             </p>
-            <h1 className="mt-3 break-words text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">{title}</h1>
+            <h1 className="mt-3 break-words text-3xl font-bold tracking-tight text-fg sm:text-4xl">{title}</h1>
             {data?.role && (
-              <p className="mt-2 break-words text-base font-medium text-gray-500">
+              <p className="mt-2 break-words text-base font-medium text-muted">
                 {data.role}{data.organization ? ` · ${data.organization}` : ""}
               </p>
             )}
@@ -59,10 +59,10 @@ const Text = ({ data }) => {
 
           <section className="mb-8 min-w-0">
             <div className="mb-4 flex items-center gap-2">
-              <BriefcaseBusiness size={18} className="shrink-0 text-blue-600" />
-              <h3 className="text-lg font-semibold text-gray-900">{isExperience ? "About the Experience" : "About the Project"}</h3>
+              <BriefcaseBusiness size={18} className="shrink-0 text-accent" />
+              <h3 className="text-lg font-semibold text-fg">{isExperience ? "About the Experience" : "About the Project"}</h3>
             </div>
-            <div className="min-w-0 space-y-3 break-words text-sm leading-7 text-gray-600 sm:text-[15px]">
+            <div className="min-w-0 space-y-3 break-words text-sm leading-7 text-muted sm:text-[15px]">
               {paragraphs.map((paragraph, index) => (
                 <p key={index} className="break-words">{typeof paragraph === "string" ? paragraph : paragraph?.text || ""}</p>
               ))}
@@ -72,13 +72,13 @@ const Text = ({ data }) => {
           {highlights.length > 0 && (
             <section className="mb-8 min-w-0">
               <div className="mb-4 flex items-center gap-2">
-                <CheckCircle2 size={18} className="shrink-0 text-blue-600" />
-                <h3 className="text-lg font-semibold text-gray-900">{isExperience ? "What I Did" : "Key Features & Contributions"}</h3>
+                <CheckCircle2 size={18} className="shrink-0 text-accent" />
+                <h3 className="text-lg font-semibold text-fg">{isExperience ? "What I Did" : "Key Features & Contributions"}</h3>
               </div>
               <ul className="space-y-3">
                 {highlights.map((item, index) => (
-                  <li key={index} className="flex min-w-0 items-start gap-3 text-sm leading-6 text-gray-600">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
+                  <li key={index} className="flex min-w-0 items-start gap-3 text-sm leading-6 text-muted">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-strong" />
                     <span className="min-w-0 break-words">{item}</span>
                   </li>
                 ))}
@@ -89,12 +89,12 @@ const Text = ({ data }) => {
           {architecture.length > 0 && (
             <section className="mb-8 min-w-0">
               <div className="mb-4 flex items-center gap-2">
-                <Layers3 size={18} className="shrink-0 text-blue-600" />
-                <h3 className="text-lg font-semibold text-gray-900">Architecture & Implementation</h3>
+                <Layers3 size={18} className="shrink-0 text-accent" />
+                <h3 className="text-lg font-semibold text-fg">Architecture & Implementation</h3>
               </div>
               <div className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2">
                 {architecture.map((item, index) => (
-                  <div key={index} className="min-w-0 break-words rounded-xl border border-gray-200 bg-gray-50 p-3 text-sm leading-6 text-gray-600">{item}</div>
+                  <div key={index} className="min-w-0 break-words rounded-xl border border-line bg-soft p-3 text-sm leading-6 text-muted">{item}</div>
                 ))}
               </div>
             </section>
@@ -102,10 +102,10 @@ const Text = ({ data }) => {
 
           {techStack.length > 0 && (
             <section className="mb-8 min-w-0">
-              <h3 className="mb-4 text-lg font-semibold text-gray-900">Core Technologies Used</h3>
+              <h3 className="mb-4 text-lg font-semibold text-fg">Core Technologies Used</h3>
               <div className="flex min-w-0 flex-wrap gap-2">
                 {techStack.map((tech, index) => (
-                  <span key={index} className="max-w-full break-words rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-700">
+                  <span key={index} className="max-w-full break-words rounded-full border border-line bg-selected px-3 py-1.5 text-xs font-medium text-accent">
                     {typeof tech === "string" ? tech : tech.name}
                   </span>
                 ))}
@@ -114,20 +114,20 @@ const Text = ({ data }) => {
           )}
 
           {(github || live) && (
-            <section className="border-t border-gray-200 pt-6 pb-2">
-              <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-gray-400">
+            <section className="border-t border-line pt-6 pb-2">
+              <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-muted">
                 {isExperience ? "Connect" : "Project Links"}
               </h3>
               <div className="flex flex-wrap gap-3">
                 {github && (
                   <a href={github} target="_blank" rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#24292f] px-5 py-3 text-sm font-semibold text-white transition hover:bg-black">
+                    className="inline-flex items-center gap-2 rounded-lg bg-btn px-5 py-3 text-sm font-semibold text-white transition hover:brightness-125">
                     <GitHubIcon /> View on GitHub <ExternalLink size={14} />
                   </a>
                 )}
                 {live && (
                   <a href={live} target="_blank" rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700">
+                    className="inline-flex items-center gap-2 rounded-lg bg-accent-strong px-5 py-3 text-sm font-semibold text-white transition hover:brightness-110">
                     Live Deployment <ExternalLink size={14} />
                   </a>
                 )}

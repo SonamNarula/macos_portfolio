@@ -9,24 +9,24 @@ const Terminal = () => {
         <div className="h-full">
             <div
                 id="window-header"
-                className="flex items-center justify-between px-4 py-3 rounded-t-lg bg-gray-50 border-b border-gray-200 select-none text-sm text-gray-400"
+                className="flex items-center justify-between px-4 py-3 rounded-t-lg bg-soft border-b border-line select-none text-sm text-muted"
             >
                 <WindowControls target="terminal" />
-                <h2 className="font-bold text-lg text-gray-700">
+                <h2 className="font-bold text-lg text-fg">
                     Technical Skills
                 </h2>
                 <div className="w-10" />
             </div>
 
-            <div className="p-4 bg-white rounded-b-lg">
+            <div className="p-4 bg-surface rounded-b-lg">
                 <p className="font-mono text-sm">
-          <span className="font-bold text-indigo-600">
+          <span className="font-bold text-accent">
             sonam@sonamos %
           </span>{" "}
                     show tech stack
                 </p>
 
-                <div className="flex items-center mt-4 mb-2 font-medium text-gray-600">
+                <div className="flex items-center mt-4 mb-2 font-medium text-muted">
                     <p className="w-32">Category</p>
                     <p>Technologies</p>
                 </div>
@@ -37,13 +37,13 @@ const Terminal = () => {
                             key={category}
                             className="flex items-start my-3 text-sm"
                         >
-                            <Check className="text-green-600 w-5 shrink-0" size={18} />
+                            <Check className="text-ok w-5 shrink-0" size={18} />
 
-                            <h3 className="w-32 shrink-0 font-bold text-green-600">
+                            <h3 className="w-32 shrink-0 font-bold text-ok">
                                 {category}
                             </h3>
 
-                            <ul className="flex flex-wrap gap-x-1 text-gray-800">
+                            <ul className="flex flex-wrap gap-x-1 text-fg">
                                 {items.map((item, index) => (
                                     <li key={item}>
                                         {item}
@@ -55,13 +55,13 @@ const Terminal = () => {
                     ))}
                 </ul>
 
-                <div className="text-green-600 space-y-2 text-sm">
+                <div className="text-ok space-y-2 text-sm">
                     <p className="flex items-center gap-2">
                         <Check size={18} />
                         {techStack.length} skill categories loaded successfully
                     </p>
 
-                    <p className="text-gray-700 flex items-center gap-2">
+                    <p className="text-fg flex items-center gap-2">
                         <Flag size={15} fill="black" />
                         System status: Online
                     </p>

@@ -6,16 +6,16 @@ const Image = ({ data }) => {
   const imageName = data?.name || "Image Preview";
 
   return (
-    <div className="flex h-full w-full min-h-0 flex-col overflow-hidden rounded-xl bg-white shadow-2xl">
-      <div id="window-header" className="flex h-14 shrink-0 items-center justify-between border-b border-gray-200 bg-gray-50 px-4">
+    <div className="flex h-full w-full min-h-0 flex-col overflow-hidden rounded-xl bg-surface shadow-2xl">
+      <div id="window-header" className="flex h-14 shrink-0 items-center justify-between border-b border-line bg-soft px-4">
         <WindowControls target="imgfile" />
-        <h2 className="min-w-0 flex-1 truncate text-center text-sm font-semibold text-gray-700">
+        <h2 className="min-w-0 flex-1 truncate text-center text-sm font-semibold text-fg">
           {imageName}
         </h2>
         <div className="w-10" />
       </div>
 
-      <div className="flex min-h-0 flex-1 items-center justify-center bg-[#e5e5e5] p-4">
+      <div className="flex min-h-0 flex-1 items-center justify-center bg-canvas p-4">
         <img
           src={imageUrl}
           alt={imageName}

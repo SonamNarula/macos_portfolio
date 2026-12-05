@@ -12,12 +12,18 @@ const navIcons = [
 ];
 
 const dockApps = [
-  { id: "finder", name: "Finder", icon: "finder.png", canOpen: true },
-  { id: "safari", name: "Projects", icon: "safari.png", canOpen: true },
-  { id: "photos", name: "Photos", icon: "photos.png", canOpen: true },
-  { id: "contact", name: "Contact", icon: "contact.png", canOpen: true },
-  { id: "terminal", name: "Terminal", icon: "terminal.png", canOpen: true },
-  { id: "trash", name: "Trash", icon: "trash.png", canOpen: false },
+  { id: "finder", name: "Finder", icon: "/images/finder.png", canOpen: true },
+  { id: "safari", name: "Projects", icon: "/images/safari.png", canOpen: true },
+  { id: "ml", name: "ML Lab", icon: "/icons/ml-lab.svg", canOpen: true },
+  { id: "sonamai", name: "SonamAI", icon: "/icons/sonamai.svg", canOpen: true },
+  { id: "resume", name: "Resume", icon: "/images/pdf.png", canOpen: true },
+  { id: "terminal", name: "Skills", icon: "/images/terminal.png", canOpen: true },
+  { id: "contact", name: "Contact", icon: "/images/contact.png", canOpen: true },
+  { id: "photos", name: "Photos", icon: "/images/photos.png", canOpen: true },
+  { id: "sep", separator: true },
+  { id: "github", name: "GitHub", icon: "/icons/github.png", fallback: "/icons/github.svg", href: "https://github.com/SonamNarula" },
+  { id: "linkedin", name: "LinkedIn", icon: "/icons/linkedin.png", fallback: "/icons/linkedin.svg", href: "https://www.linkedin.com/in/sonamnarula/" },
+  { id: "leetcode", name: "LeetCode", icon: "/icons/leetcode.png", href: "https://leetcode.com/sonamnarula2005" },
 ];
 
 const techStack = [
@@ -36,7 +42,10 @@ const techStack = [
   },
   {
     category: "Data",
-    items: ["NumPy", "Pandas", "Matplotlib", "Seaborn", "Joblib", "PDF Text Extraction"],
+    items: [
+      "NumPy", "Pandas", "Matplotlib", "Seaborn",
+      "Joblib", "PDF Text Extraction",
+    ],
   },
   {
     category: "Web & Backend",
@@ -51,13 +60,11 @@ const techStack = [
     items: ["Git", "GitHub", "Puppeteer", "Google Cloud (GCP)", "Vercel"],
   },
 ];
-
 const socials = [
   { id: 1, text: "GitHub", icon: "/icons/github.svg", bg: "#24292f", link: "https://github.com/SonamNarula" },
   { id: 2, text: "LinkedIn", icon: "/icons/linkedin.svg", bg: "#0A66C2", link: "https://www.linkedin.com/in/sonamnarula" },
   { id: 3, text: "Email", icon: "/icons/share.svg", bg: "#5551d9", link: "mailto:sonamnarula2108@gmail.com" },
 ];
-
 const projectFolder = ({
   id, name, description, github, techStack, live = null,
   category = "Project", highlights = [], architecture = [], role = null,
@@ -373,6 +380,40 @@ const ABOUT_LOCATION = {
         "Peer learning and technical communities",
       ],
     },
+    {
+      id: 22,
+      name: "Education.txt",
+      icon: null,
+      kind: "file",
+      fileType: "txt",
+      subtitle: "JECRC University",
+      category: "Education",
+      description: [
+        "B.Tech in Computer Science & Engineering at JECRC University, with an expected graduation in 2027.",
+      ],
+      highlights: [
+        "Degree: B.Tech Computer Science & Engineering",
+        "Institution: JECRC University",
+        "Expected graduation: 2027",
+      ],
+    },
+    {
+      id: 23,
+      name: "Achievements.txt",
+      icon: null,
+      kind: "file",
+      fileType: "txt",
+      subtitle: "ICPC Algo Queen 2026",
+      category: "Achievements",
+      description: [
+        "ICPC Algo Queen 2026 — Global Rank 386.",
+      ],
+      highlights: [
+        "ICPC Algo Queen 2026 — Global Rank 386",
+        "Captain of the DSA Wing at DevCrest JU",
+        "Campus Ambassador and team member at TakeUForward (3 months)",
+      ],
+    },
   ],
 };
 
@@ -545,6 +586,8 @@ const WINDOW_CONFIG = {
   terminal: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
   txtfile: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
   imgfile: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
+  ml: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
+  sonamai: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
 };
 
 export {

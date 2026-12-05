@@ -1,10 +1,15 @@
-<div align="center">
+# SonamOS — Sonam Narula's portfolio
 
-<img src="./banner.svg" alt="SonamOS — a macOS-themed developer portfolio" width="100%" />
+A macOS-inspired personal desktop built with React 19, Vite, Tailwind CSS 4, Zustand and GSAP.
+Live: https://sonamnarula-portfolio.vercel.app
 
-<br/>
+## What's inside
 
-# SonamOS
+- **Desktop shell:** menu bar with working menus, magnifying Dock (minimize and restore), Spotlight (`⌘K` / `Ctrl K`), Control Center (appearance, wallpaper, reduce motion), light and dark appearances.
+- **Window manager:** open, close, minimize, maximize, focus, drag, corner-resize, remembered position and size, keyboard shortcuts (`Esc`, `⌥W`, `⌥M`, `⌥F`), full-screen sheets on phones.
+- **ML Lab:** case studies for Chromatica (pretrained Caffe model, before/after comparison) and CardioSense (reported metrics with the small-dataset caveat).
+- **SonamAI:** a retrieval-augmented assistant. `api/ask.js` retrieves passages from the portfolio knowledge base (`src/knowledge/chunks.js`, BM25) and streams an answer from a Hugging Face model. It answers only from retrieved passages.
+
 
 ### A portfolio you don't scroll — you *boot*.
 
@@ -198,90 +203,36 @@ Everything runs client-side: the desktop, window manager and all apps ship as a 
 
 ### Run locally
 
+
+
+
 ```bash
-# 1. Clone the repo
-git clone https://github.com/SonamNarula/macos_portfolio.git
-
-# 2. Enter the project
-cd macos_portfolio
-
-# 3. Install dependencies
 npm install
-
-# 4. Start the dev server
-npm run dev
+cp .env.example .env     # then set HF_TOKEN
+npm run dev              # serves the app and /api/ask
 ```
 
-Open the URL printed in your terminal (for example `http://localhost:5174`) and the desktop will boot.
+SonamAI needs a Hugging Face token (https://huggingface.co/settings/tokens, tick "Make calls to Inference Providers"). Keys are read server-side only and are never bundled. Without a token the chat shows a setup message plus the passages it retrieved.
 
-### Production build
+| Variable | Purpose |
+|---|---|
+| `HF_TOKEN` | Required. Your Hugging Face access token. |
+| `HF_MODEL` | Optional. Default `meta-llama/Llama-3.1-8B-Instruct:fastest`. A `:fastest`, `:cheapest` or `:<provider>` suffix chooses the provider. |
+| `HF_FALLBACK_MODELS` | Optional. Comma-separated models tried if the main one is unavailable. |
+| `LLM_TIMEOUT_MS`, `RATE_LIMIT_PER_MIN` | Optional tuning. |
 
-```bash
-npm run build
-npm run preview
-```
+## Deploy (Vercel)
 
----
+Add `HF_TOKEN` (and optionally `HF_MODEL`) under Project Settings → Environment Variables, then redeploy. `api/ask.js` runs as a serverless function (`vercel.json` sets a 30 s limit). Rate limiting is per function instance.
 
-## Project Structure
+## Editing what SonamAI knows
 
-```text
-macos_portfolio/
-├── public/                  # Static assets (wallpaper, resume PDF, photos, icons)
-├── src/                     # App source: desktop, menu bar, dock, window manager and apps
-├── index.html               # Vite entry HTML
-├── vite.config.js           # Vite configuration
-├── eslint.config.js         # ESLint rules
-├── jsconfig.json            # JS project config
-├── package.json             # Scripts and dependencies
-├── banner.svg               # README artwork
-├── features.svg             # README artwork
-├── flow.svg                 # README artwork
-├── 01-desktop.png ... 09-resume-viewer.png   # README screenshots
-└── README.md
-```
+Everything it knows comes from `src/constants/index.js` plus the hand-written facts in `src/knowledge/chunks.js`. Update those and both the site and the assistant update together.
 
----
+## Icons
 
-## Make It Your Own
+Dock and Contact use `public/icons/github.png`, `linkedin.png` and `leetcode.png`, falling back to the SVG versions if a PNG is missing.
 
-Fork it and turn SonamOS into *YourOS*:
+## Credits
 
-1. **Rename the OS**: change `SonamOS` in the menu bar and Finder footer.
-2. **Swap the wallpaper**: drop your image into `public/` and update the reference.
-3. **Update your content**: edit the projects, skills and experience content in `src/`.
-4. **Replace the resume**: overwrite the PDF in `public/`.
-5. **Change contact links**: update email, GitHub, LinkedIn, LeetCode and Codolio in the Contacts app.
-6. **Add your photos** to the Photos library.
-
----
-
-## Contributing
-
-Ideas and improvements are welcome.
-
-1. Fork the repo
-2. Create a branch: `git checkout -b feature/your-feature`
-3. Commit: `git commit -m "Add your feature"`
-4. Push: `git push origin feature/your-feature`
-5. Open a Pull Request
-
-If this project inspired you, a ⭐ goes a long way!
-
----
-
-## Connect With Me
-
-<div align="center">
-
-**Sonam Narula** · *Think. Solve. Build.*
-
-[![GitHub](https://img.shields.io/badge/GitHub-SonamNarula-181717?style=for-the-badge&logo=github)](https://github.com/SonamNarula)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/sonamnarula/)
-[![LeetCode](https://img.shields.io/badge/LeetCode-Profile-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/sonamnarula2005/)
-[![Codolio](https://img.shields.io/badge/Codolio-Portfolio-6c4fd1?style=for-the-badge)](https://codolio.com/profile/0PG2lf5S)
-[![Email](https://img.shields.io/badge/Email-sonamnarula2108@gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sonamnarula2108@gmail.com)
-
-<sub>Built with care, a lot of coffee, and an unreasonable love for macOS.</sub>
-
-</div>
+Desktop interaction ideas were informed by https://github.com/daprior/danielprior-macos (MIT). No code was copied from it.

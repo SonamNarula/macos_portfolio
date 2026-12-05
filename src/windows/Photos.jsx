@@ -32,13 +32,13 @@ const Photos = () => {
         : photoFiles;
 
   return (
-    <div className="relative flex h-full w-full min-h-0 overflow-hidden rounded-xl bg-white text-gray-800 shadow-2xl">
-      <aside className="flex w-[175px] shrink-0 flex-col border-r border-gray-200 bg-[#f5f5f7] p-3">
+    <div className="relative flex h-full w-full min-h-0 overflow-hidden rounded-xl bg-surface text-fg shadow-2xl">
+      <aside className="flex w-[175px] shrink-0 flex-col border-r border-line bg-surface-2 p-3">
         <div className="mb-7 pt-1">
           <WindowControls target="photos" />
         </div>
 
-        <p className="mb-3 px-2 text-[10px] font-bold tracking-wider text-gray-400">
+        <p className="mb-3 px-2 text-[10px] font-bold tracking-wider text-muted">
           LIBRARY
         </p>
 
@@ -51,8 +51,8 @@ const Photos = () => {
             }}
             className={`mb-1 flex items-center gap-3 rounded-lg px-3 py-2 text-left text-xs ${
               activeTab === name
-                ? "bg-blue-100 font-semibold text-blue-600"
-                : "text-gray-700 hover:bg-gray-200"
+                ? "bg-selected font-semibold text-accent"
+                : "text-fg hover:bg-hoverbg"
             }`}
           >
             <Icon size={16} />
@@ -60,15 +60,15 @@ const Photos = () => {
           </button>
         ))}
 
-        <div className="mt-auto border-t border-gray-200 pt-3 text-[10px] text-gray-400">
+        <div className="mt-auto border-t border-line pt-3 text-[10px] text-muted">
           SonamOS Photos
         </div>
       </aside>
 
       <main className="flex min-w-0 flex-1 flex-col">
-        <header id="window-header" className="flex h-[54px] shrink-0 items-center justify-between border-b border-gray-100 px-5">
+        <header id="window-header" className="flex h-[54px] shrink-0 items-center justify-between border-b border-line px-5">
           <h2 className="text-sm font-semibold">{activeTab}</h2>
-          <span className="text-xs text-gray-400">{visiblePhotos.length} photos</span>
+          <span className="text-xs text-muted">{visiblePhotos.length} photos</span>
         </header>
 
         <div className="min-h-0 flex-1 overflow-auto p-5">
@@ -78,8 +78,8 @@ const Photos = () => {
                 <button
                   key={photo.src}
                   onClick={() => setSelectedPhoto(photo)}
-                  className={`overflow-hidden rounded-xl bg-gray-100 text-left transition hover:shadow-lg ${
-                    selectedPhoto?.src === photo.src ? "ring-2 ring-blue-500" : ""
+                  className={`overflow-hidden rounded-xl bg-soft text-left transition hover:shadow-lg ${
+                    selectedPhoto?.src === photo.src ? "ring-2 ring-accent" : ""
                   }`}
                 >
                   <img
@@ -91,12 +91,12 @@ const Photos = () => {
                       event.currentTarget.alt = "Image could not load";
                     }}
                   />
-                  <p className="px-3 py-2 text-xs text-gray-600">{photo.name}</p>
+                  <p className="px-3 py-2 text-xs text-muted">{photo.name}</p>
                 </button>
               ))}
             </div>
           ) : (
-            <div className="flex h-full flex-col items-center justify-center text-gray-400">
+            <div className="flex h-full flex-col items-center justify-center text-muted">
               <Folder size={40} />
               <p className="mt-3 text-sm">No photos in this album yet</p>
             </div>

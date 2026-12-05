@@ -5,6 +5,13 @@
     <link rel="icon" type="image/svg+xml" href="/images/macbook.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sonam's portfolio</title>
+      <script>
+      /* Apply the saved (or system) theme before first paint to avoid a flash. */
+      try {
+        var t = localStorage.getItem("sonamos-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
